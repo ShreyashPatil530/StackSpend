@@ -82,7 +82,7 @@ export default function ResultsPage() {
   };
 
   const handleShare = async () => {
-    if (isSharing) return;
+    if (isSharing || !result) return;
     setIsSharing(true);
 
     const shareData = {
