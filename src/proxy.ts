@@ -36,6 +36,11 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   if (request.nextUrl.pathname.startsWith("/audit") && !user) {
+    // Bypass for development mode
+    if (process.env.NODE_ENV === 'development') {
+      return response;
+    }
+
     // Allow public access to SPECIFIC shared audit result pages (UUID pattern)
     // but protect the main /audit and /audit/results pages
     const isSharedAudit = request.nextUrl.pathname.match(/^\/audit\/[0-9a-fA-F-]{36}$/);

@@ -60,6 +60,18 @@ export default function LoginPage() {
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Send Magic Link <ArrowRight className="ml-2 w-4 h-4" /></>}
             </Button>
+            {process.env.NODE_ENV === 'development' && (
+              <div className="pt-4 border-t border-white/5">
+                <Button 
+                  type="button"
+                  variant="outline"
+                  className="w-full border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10"
+                  onClick={() => window.location.href = '/audit'}
+                >
+                  Skip Login (Dev Mode)
+                </Button>
+              </div>
+            )}
             {message && (
               <p className="text-center text-sm text-indigo-400 animate-in">{message}</p>
             )}
